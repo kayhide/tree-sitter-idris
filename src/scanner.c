@@ -599,6 +599,9 @@ static Symbolic s_symop(String s, State *state) {
   // pragma
   if (streq("%", s.contents) && iswalnum(PEEK)) return S_INVALID;
 
+  // hole
+  if (streq("?", s.contents) && varid_char(PEEK)) return S_INVALID;
+
   return S_OP;
 }
 

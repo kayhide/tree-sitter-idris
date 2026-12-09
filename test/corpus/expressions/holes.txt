@@ -1,0 +1,109 @@
+================================================================================
+Hole in function body
+================================================================================
+
+f : Nat -> Nat
+f x = ?rhs_hole
+
+--------------------------------------------------------------------------------
+
+(idris
+  (signature
+    (loname)
+    (colon)
+    (exp_name
+      (caname))
+    (arrow_separator)
+    (exp_name
+      (caname)))
+  (function
+    (lhs
+      (funvar
+        (loname)
+        (patterns
+          (pat_name
+            (loname)))))
+    (rhs
+      (hole))))
+
+================================================================================
+Hole with underscore and prime
+================================================================================
+
+f = ?_
+g = ?hole_1'
+
+--------------------------------------------------------------------------------
+
+(idris
+  (function
+    (lhs
+      (funvar
+        (loname)))
+    (rhs
+      (hole)))
+  (function
+    (lhs
+      (funvar
+        (loname)))
+    (rhs
+      (hole))))
+
+================================================================================
+Hole in case branch
+================================================================================
+
+f x = case x of
+  Z => ?zero_hole
+  (S _) => ?succ_hole
+
+--------------------------------------------------------------------------------
+
+(idris
+  (function
+    (lhs
+      (funvar
+        (loname)
+        (patterns
+          (pat_name
+            (loname)))))
+    (rhs
+      (exp_case
+        (exp_name
+          (loname))
+        (alts
+          (alt
+            (pat_name
+              (caname))
+            (hole))
+          (alt
+            (pat_parens
+              (pat_name
+                (caname))
+              (wildcard))
+            (hole)))))))
+
+================================================================================
+Standalone question-mark operator is not a hole
+================================================================================
+
+f x y = x ? y
+
+--------------------------------------------------------------------------------
+
+(idris
+  (function
+    (lhs
+      (funvar
+        (loname)
+        (patterns
+          (pat_name
+            (loname))
+          (pat_name
+            (loname)))))
+    (rhs
+      (exp_name
+        (loname))
+      (operator)
+      (exp_name
+        (loname)))))
