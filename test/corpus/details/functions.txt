@@ -455,9 +455,7 @@ _ = f ?foo
     (rhs
       (exp_name
         (loname))
-      (operator)
-      (exp_name
-        (loname)))))
+      (hole))))
 
 ================================================================================
 Capitalized function name
